@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conversor de grados Celsius a Fahrenheit y visualizador del estado del agua.">
+  <title>Termómetro del agua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">°</span>
+        <span>AquaTemp</span>
+      </a>
+      <div class="institutional-header">
+        <img class="institutional-logos" src="imas/empagua-municipalidad.png" alt="EMPAGUA y Municipalidad de Guatemala">
+        <p class="header-title">
+          <span>Convertidor de agua</span>
+          <small>por temperatura</small>
+        </p>
+      </div>
+      <div class="hero-copy" id="inicio">
+        <p class="eyebrow">Conversor de temperatura</p>
+        <h1>Descubre el estado<br>del <span>agua.</span></h1>
+        <p class="hero-text">Ingresa una temperatura en grados Celsius y observa su equivalencia y el cambio físico del agua.</p>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="Conversor y resultado">
+      <div class="converter-card">
+        <div class="field-heading">
+          <div>
+            <p class="step-label">Temperatura de entrada</p>
+            <h2>Grados Celsius</h2>
+          </div>
+          <span class="unit-badge">°C</span>
+        </div>
+
+        <form id="temperature-form" novalidate>
+          <label for="celsius">Ingresa la temperatura</label>
+          <div class="input-wrap">
+            <input id="celsius" name="celsius" type="number" step="any" inputmode="decimal" placeholder="Ej. 25" autocomplete="off" aria-describedby="input-help error-message">
+            <span>°C</span>
+          </div>
+          <p id="input-help" class="field-help">Puedes utilizar valores positivos, negativos o decimales.</p>
+          <p id="error-message" class="error-message" role="alert" aria-live="polite"></p>
+          <button type="submit">Convertir temperatura</button>
+        </form>
+
+        <div class="quick-values" aria-label="Temperaturas rápidas">
+          <span>Probar con:</span>
+          <button type="button" data-temperature="-20">−20 °C</button>
+          <button type="button" data-temperature="0">0 °C</button>
+          <button type="button" data-temperature="25">25 °C</button>
+          <button type="button" data-temperature="100">100 °C</button>
+        </div>
+      </div>
+
+      <article class="result-card" id="result-card" aria-live="polite">
+        <div class="result-topline">
+          <p>Resultado</p>
+          <span id="state-pill">°F</span>
+        </div>
+        <div class="empty-state" id="empty-state">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 80"><path d="M32 3S7 35 7 51a25 25 0 0 0 50 0C57 35 32 3 32 3Z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18 53c1 8 6 13 14 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></svg>
+          </div>
+          <h2>¿Sólido, líquido o gas?</h2>
+          <p>Tu resultado aparecerá aquí.</p>
+        </div>
+        <div class="result-content" id="result-content" hidden>
+          <div class="state-visual" id="state-visual" aria-hidden="true"></div>
+          <p class="state-kicker">El agua se encuentra en estado</p>
+          <h2 id="water-state">Líquido</h2>
+          <div class="temperature-result">
+            <div>
+              <span>Celsius</span>
+              <strong id="celsius-result">25 °C</strong>
+            </div>
+            <div class="equals" aria-hidden="true">=</div>
+            <div>
+              <span>Fahrenheit</span>
+              <strong id="fahrenheit-result">77 °F</strong>
+            </div>
+          </div>
+          <p class="state-description" id="state-description"></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="reference-section" aria-labelledby="reference-title">
+      <div class="reference-copy">
+        <p class="eyebrow">Guía visual</p>
+        <h2 id="reference-title">¿Cómo cambia el agua?</h2>
+        <p>Al nivel del mar, el agua cambia de estado en dos puntos clave: se solidifica a 0 °C y hierve a 100 °C.</p>
+        <div class="legend">
+          <span><i class="solid-dot"></i>Sólido</span>
+          <span><i class="liquid-dot"></i>Líquido</span>
+          <span><i class="gas-dot"></i>Gas</span>
+        </div>
+      </div>
+
+      <figure class="chart-card">
+        <img class="cooling-chart-image" src="imas/grafica-enfriamiento-agua.png" alt="Gráfica de enfriamiento del agua: condensación a 100 grados Celsius y solidificación a 0 grados Celsius">
+        <svg class="phase-chart" viewBox="0 0 720 410" role="img" aria-labelledby="chart-title chart-desc">
+          <title id="chart-title">Gráfica de enfriamiento del agua</title>
+          <desc id="chart-desc">El agua pasa de gas a líquido a 100 grados Celsius y de líquido a sólido a 0 grados Celsius.</desc>
+          <defs>
+            <linearGradient id="chartBlue" x1="0" x2="1"><stop stop-color="#22b8f0"/><stop offset="1" stop-color="#155bd7"/></linearGradient>
+          </defs>
+          <g class="grid">
+            <line x1="92" y1="70" x2="92" y2="352"/>
+            <line x1="92" y1="352" x2="670" y2="352"/>
+            <line x1="92" y1="125" x2="670" y2="125" class="boil-line"/>
+            <line x1="92" y1="286" x2="670" y2="286" class="freeze-line"/>
+          </g>
+          <g class="axis-labels">
+            <text x="92" y="42">TEMPERATURA °C</text>
+            <text x="643" y="383">TIEMPO</text>
+            <text x="74" y="132" text-anchor="end">100 °C</text>
+            <text x="74" y="293" text-anchor="end">0 °C</text>
+            <text x="74" y="345" text-anchor="end">−20 °C</text>
+          </g>
+          <polyline class="cooling-line" points="110,72 210,125 355,125 462,286 590,286 640,340"/>
+          <g class="phase-labels">
+            <g transform="translate(128 77)"><rect width="75" height="36" rx="10"/><text x="37.5" y="24" text-anchor="middle">GAS</text></g>
+            <g transform="translate(374 182)"><rect width="105" height="36" rx="10"/><text x="52.5" y="24" text-anchor="middle">LÍQUIDO</text></g>
+            <g transform="translate(556 306)"><rect width="90" height="36" rx="10"/><text x="45" y="24" text-anchor="middle">SÓLIDO</text></g>
+          </g>
+          <g class="change-labels">
+            <text x="272" y="112" text-anchor="middle">CONDENSACIÓN</text>
+            <text x="520" y="274" text-anchor="middle">SOLIDIFICACIÓN</text>
+          </g>
+        </svg>
+        <figcaption>Gráfica de referencia basada en el proceso de enfriamiento del agua.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer>Hecho para aprender ciencia de forma sencilla.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
